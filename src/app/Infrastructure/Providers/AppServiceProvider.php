@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Providers;
+namespace app\Infrastructure\Providers;
 
 use Illuminate\Support\ServiceProvider;
 
