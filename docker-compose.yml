@@ -1,0 +1,10 @@
+name: taskmanager3
+
+services:
+  laravel:
+    image: laravelsail/php83-composer
+    container_name: laravel_sail_init
+    volumes:
+      - .:/var/www/html
+    working_dir: /var/www/html
+    entrypoint: ['']
