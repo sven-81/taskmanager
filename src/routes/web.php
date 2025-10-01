@@ -1,10 +1,8 @@
 <?php
 
-use app\Infrastructure\Http\Controllers\WelcomeController;
+use app\Infrastructure\Http\Controllers\AddController;
+use app\Infrastructure\Http\Controllers\IndexController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', static function () {
-    return view('welcome');
-});
-
-Route::get('/welcome2', [WelcomeController::class, 'index']);
+Route::get('/', [IndexController::class, 'index']);
+Route::get('/add', [AddController::class, 'add']);
