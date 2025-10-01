@@ -22,3 +22,16 @@ fresh:
 
 logs:
 	cd src && ./vendor/bin/sail logs -f
+
+
+#=================== Composer ================================
+
+ci:
+	cd src && ./vendor/bin/sail composer install
+
+cu:
+	cd src && ./vendor/bin/sail composer update
+
+ca:
+	cd src && ./vendor/bin/sail composer dump-autoload
+

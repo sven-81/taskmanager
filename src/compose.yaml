@@ -1,7 +1,7 @@
 name: taskmanager3
 
 services:
-    laravel.taskmanager:
+    laravel.test:
         build:
             context: './vendor/laravel/sail/runtimes/8.4'
             dockerfile: Dockerfile
@@ -26,6 +26,7 @@ services:
             - sail
         depends_on:
             - mariadb
+
     mariadb:
         image: 'mariadb:11'
         ports:
@@ -50,9 +51,11 @@ services:
                 - '--innodb_initialized'
             retries: 3
             timeout: 5s
+
 networks:
     sail:
         driver: bridge
+
 volumes:
     sail-mariadb:
         driver: local
