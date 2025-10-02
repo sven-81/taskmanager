@@ -1,0 +1,24 @@
+<?php
+
+namespace Tests\Unit;
+
+use App\Application\Task\UseCases\ShowTask;
+use App\Infrastructure\Persistence\TaskRepository;
+use PHPUnit\Framework\Attributes\CoversClass;
+use Tests\TestCase;
+
+#[CoversClass(ShowTask::class)]
+class ShowTaskTest extends TestCase
+{
+
+    public function testExecuteCallsRepositoryGetAll(): void
+    {
+        $repositoryMock = $this->createMock(TaskRepository::class);
+        $repositoryMock->expects($this->once())
+            ->method('getAll')
+            ->willReturn([]);
+
+        $useCase = new ShowTask($repositoryMock);
+        $useCase->execute();
+    }
+}
