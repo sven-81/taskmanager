@@ -2,6 +2,8 @@
 
 namespace app\Infrastructure\Providers;
 
+use App\Domain\Task\Repositories\TaskRepositoryPort;
+use App\Infrastructure\Persistence\TaskRepository;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,8 +13,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(TaskRepositoryPort::class, TaskRepository::class);
     }
+
 
     /**
      * Bootstrap any application services.

@@ -6,10 +6,13 @@ namespace App\Domain\Task\Repositories;
 
 use App\Domain\Task\Entities\Task;
 
-interface TaskRepositoryInterface
+interface TaskRepositoryPort
 {
     public function save(Task $task): void;
 
 
     public function findById(string $id): ?Task;
+
+
+    public function getAll(): array;
 }

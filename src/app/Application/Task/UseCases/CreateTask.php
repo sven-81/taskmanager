@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Application\Task\UseCases;
 
 use App\Domain\Task\Entities\Task;
-use App\Domain\Task\Repositories\TaskRepositoryInterface;
+use App\Domain\Task\Repositories\TaskRepositoryPort;
 
 readonly class CreateTask
 {
-    public function __construct(private TaskRepositoryInterface $repository)
+    public function __construct(private TaskRepositoryPort $repository)
     {
     }
 
