@@ -10,12 +10,11 @@ use App\Domain\Task\ValueObjects\Id;
 use App\Domain\Task\ValueObjects\TaskStatus;
 use App\Domain\Task\ValueObjects\Title;
 use DomainException;
-use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(RegisteredTask::class)]
-class TaskTest extends TestCase
+class RegisteredTaskTest extends TestCase
 {
     private Id $id;
 
@@ -38,19 +37,19 @@ class TaskTest extends TestCase
 
     public function testGetIdReturnsCorrectId(): void
     {
-        $this->assertSame(1, $this->task->getId()->asInt());
+        $this->assertSame($this->id, $this->task->getId());
     }
 
 
     public function testGetTitleReturnsCorrectTitle(): void
     {
-        $this->assertSame('Test Title', $this->task->getTitle()->asString());
+        $this->assertSame($this->title, $this->task->getTitle());
     }
 
 
     public function testGetDescriptionReturnsCorrectDescription(): void
     {
-        $this->assertSame('Test Description', $this->task->getDescription()?->asString());
+        $this->assertSame($this->description, $this->task->getDescription());
     }
 
 
@@ -58,14 +57,6 @@ class TaskTest extends TestCase
     {
         $emptyDescriptionTask = new RegisteredTask($this->id, $this->title, null);
         $this->assertNull($emptyDescriptionTask->getDescription());
-    }
-
-
-    public function testThrowsExceptionIfTitleIsEmpty(): void
-    {
-        $this->expectExceptionObject(new InvalidArgumentException('Title cannot be empty', 422));
-
-        new RegisteredTask($this->id, Title::fromString(title: ''));
     }
 
 

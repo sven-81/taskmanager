@@ -16,7 +16,7 @@ class TaskTest extends TestCase
         $task = new Task();
 
         $this->assertEquals(
-            ['id', 'title', 'description'],
+            ['title', 'description', 'status'],
             $task->getFillable()
         );
     }

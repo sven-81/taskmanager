@@ -132,7 +132,7 @@
         <form class="new-task-form" method="POST" action="{{ route('add') }}">
             @csrf
             <input type="text" name="title" placeholder="Neuer Task..." required>
-            <input type="text" name="description" placeholder="Beschreibung der neuen Aufgabe..." required>
+            <input type="text" name="description" placeholder="Beschreibung der neuen Aufgabe...">
             <button class="submit-btn" type="submit">Hinzufügen</button>
         </form>
     </div>
