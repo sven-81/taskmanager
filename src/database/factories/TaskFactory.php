@@ -11,11 +11,13 @@ class TaskFactory extends Factory
 {
     protected $model = Task::class;
 
+
     public function definition(): array
     {
         return [
             'title' => $this->faker->sentence,
             'description' => $this->faker->paragraph,
+            'status' => $this->faker->randomElement(['open', 'in progress', 'completed']),
         ];
     }
 }

@@ -2,11 +2,13 @@
 
 namespace App\Infrastructure\Persistence;
 
-use App\Domain\Task\Entities\Task;
+use App\Domain\Task\Entities\InsertTask;
+use App\Domain\Task\Entities\RegisteredTask;
 use App\Domain\Task\Entities\Tasks;
 use App\Domain\Task\Repositories\TaskRepositoryPort;
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\Id;
+use App\Domain\Task\ValueObjects\TaskStatus;
 use App\Domain\Task\ValueObjects\Title;
 use App\Infrastructure\Persistence\Models\Task as EloquentTaskModel;
 
@@ -14,10 +16,19 @@ use App\Infrastructure\Persistence\Models\Task as EloquentTaskModel;
 class TaskRepository implements TaskRepositoryPort
 {
 
-    public function findById(string $id): ?Task
+    public function findById(Id $id): ?RegisteredTask
     {
-        // TODO: Implement findById() method.
-        return null;
+        $model = EloquentTaskModel::find($id->asInt());
+        if (!$model instanceof RegisteredTask) {
+            return null;
+        }
+
+        return new RegisteredTask(
+            Id::fromInt($model->getId()),
+            Title::fromString($model->getTitle()),
+            Description::fromString($model->getDescription()),
+            TaskStatus::tryFrom($model->getStatus())
+        );
     }
 
 
@@ -35,10 +46,11 @@ class TaskRepository implements TaskRepositoryPort
             }
 
             $tasks->add(
-                new Task(
+                new RegisteredTask(
                     Id::fromInt($model->id),
                     Title::fromString($model->title),
-                    $description
+                    $description,
+                    TaskStatus::tryFrom($model->status)
                 )
             );
         });
@@ -47,8 +59,24 @@ class TaskRepository implements TaskRepositoryPort
     }
 
 
-    public function save(Task $task): void
+    public function create(InsertTask $task): void
     {
-        // TODO: Implement save() method.
+        EloquentTaskModel::create(
+            [
+                'title' => $task->getTitle()->asString(),
+                'description' => $task->getDescription()?->asString(),
+                'status' => $task->getStatus()->value,
+            ]
+        );
+    }
+
+
+    public function delete(Id $id): void
+    {
+        $model = EloquentTaskModel::find($id->asInt());
+
+        if ($model) {
+            $model->delete();
+        }
     }
 }

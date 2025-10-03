@@ -4,15 +4,20 @@ declare(strict_types=1);
 
 namespace App\Domain\Task\Repositories;
 
-use App\Domain\Task\Entities\Task;
+use App\Domain\Task\Entities\InsertTask;
+use App\Domain\Task\Entities\RegisteredTask;
 use App\Domain\Task\Entities\Tasks;
+use App\Domain\Task\ValueObjects\Id;
 
 interface TaskRepositoryPort
 {
-    public function save(Task $task): void;
+    public function create(InsertTask $task): void;
 
 
-    public function findById(string $id): ?Task;
+    public function findById(Id $id): ?RegisteredTask;
+
+
+    public function delete(Id $id): void;
 
 
     public function getAll(): Tasks;

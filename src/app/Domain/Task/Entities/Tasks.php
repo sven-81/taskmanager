@@ -15,7 +15,7 @@ class Tasks implements IteratorAggregate
     private array $tasks;
 
 
-    private function __construct(Task ...$tasks)
+    private function __construct(RegisteredTask ...$tasks)
     {
         $this->tasks = $tasks;
     }
@@ -27,7 +27,7 @@ class Tasks implements IteratorAggregate
     }
 
 
-    public function add(Task $task): void
+    public function add(RegisteredTask $task): void
     {
         $this->tasks[] = $task;
     }
@@ -39,7 +39,7 @@ class Tasks implements IteratorAggregate
     }
 
 
-    public function pick(Id $id): Task
+    public function pick(Id $id): RegisteredTask
     {
         foreach ($this->tasks as $task) {
             if ($task->getId()->asInt() === $id->asInt()) {

@@ -3,9 +3,10 @@
 namespace App\Infrastructure\Http\Controllers;
 
 use App\Application\Task\UseCases\CreateTask;
+use App\Domain\Task\ValueObjects\Description;
+use App\Domain\Task\ValueObjects\Title;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class AddController extends Controller
 {
@@ -21,7 +22,10 @@ class AddController extends Controller
             'description' => 'nullable|string',
         ]);
 
-        $this->createTask->execute(Str::uuid()->toString(), $data['title'], $data['description'] ?? null);
+        $this->createTask->execute(
+            Title::fromString($data['title']),
+            description: Description::fromString($data['description'])
+        );
 
         return response()->json(['message' => 'Task created'], 201);
     }

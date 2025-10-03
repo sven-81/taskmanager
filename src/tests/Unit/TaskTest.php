@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
-use App\Domain\Task\Entities\Task;
+use App\Domain\Task\Entities\RegisteredTask;
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\Id;
 use App\Domain\Task\ValueObjects\TaskStatus;
@@ -14,7 +14,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(Task::class)]
+#[CoversClass(RegisteredTask::class)]
 class TaskTest extends TestCase
 {
     private Id $id;
@@ -23,7 +23,7 @@ class TaskTest extends TestCase
 
     private Description $description;
 
-    private Task $task;
+    private RegisteredTask $task;
 
 
     protected function setUp(): void
@@ -32,7 +32,7 @@ class TaskTest extends TestCase
         $this->title = Title::fromString('Test Title');
         $this->description = Description::fromString('Test Description');
 
-        $this->task = new Task($this->id, $this->title, $this->description);
+        $this->task = new RegisteredTask($this->id, $this->title, $this->description);
     }
 
 
@@ -56,7 +56,7 @@ class TaskTest extends TestCase
 
     public function testGetDescriptionReturnsNullIfNotSet(): void
     {
-        $emptyDescriptionTask = new Task($this->id, $this->title, null);
+        $emptyDescriptionTask = new RegisteredTask($this->id, $this->title, null);
         $this->assertNull($emptyDescriptionTask->getDescription());
     }
 
@@ -65,13 +65,13 @@ class TaskTest extends TestCase
     {
         $this->expectExceptionObject(new InvalidArgumentException('Title cannot be empty', 422));
 
-        new Task($this->id, Title::fromString(title: ''));
+        new RegisteredTask($this->id, Title::fromString(title: ''));
     }
 
 
     public function testStatusIsOpenByDefault(): void
     {
-        $task = new Task($this->id, $this->title);
+        $task = new RegisteredTask($this->id, $this->title);
 
         $this->assertSame(TaskStatus::Open, $task->getStatus());
     }
@@ -79,7 +79,7 @@ class TaskTest extends TestCase
 
     public function testCompleteChangesStatusToCompleted(): void
     {
-        $task = new Task($this->id, $this->title);
+        $task = new RegisteredTask($this->id, $this->title);
         $this->assertSame(TaskStatus::Open, $task->getStatus());
 
         $task->complete();
@@ -90,7 +90,7 @@ class TaskTest extends TestCase
 
     public function testCompleteThrowsExceptionIfStatusIsOpen(): void
     {
-        $task = new Task($this->id, $this->title);
+        $task = new RegisteredTask($this->id, $this->title);
         $task->complete();
 
         $this->expectExceptionObject(new DomainException('Task is already completed', 409));

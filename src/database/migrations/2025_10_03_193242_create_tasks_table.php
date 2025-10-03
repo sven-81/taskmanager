@@ -5,18 +5,18 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
-    #todo delete
     /**
      * Run the migrations.
      */
     public function up(): void
     {
-        Schema::create('task_repositories', function (Blueprint $table) {
-            $table->id();
+        Schema::create('tasks', function (Blueprint $table) {
+            $table->id()->autoIncrement();
             $table->timestamps();
             $table->string('title');
-            $table->string('description');
+            $table->string('description')->nullable();
             $table->enum('status', ['open', 'in progress', 'completed'])->default('open');
+            $table->softDeletes();
         });
     }
 
@@ -26,6 +26,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('task_repositories');
+        Schema::dropIfExists('tasks');
     }
 };

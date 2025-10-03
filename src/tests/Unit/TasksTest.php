@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
-use App\Domain\Task\Entities\Task;
+use App\Domain\Task\Entities\RegisteredTask;
 use App\Domain\Task\Entities\Tasks;
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\Id;
@@ -16,9 +16,9 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(Tasks::class)]
 class TasksTest extends TestCase
 {
-    private Task $task1;
+    private RegisteredTask $task1;
 
-    private Task $task2;
+    private RegisteredTask $task2;
 
     private Id $id2;
 
@@ -28,8 +28,8 @@ class TasksTest extends TestCase
         $id1 = Id::fromInt(1);
         $this->id2 = Id::fromInt(2);
 
-        $this->task1 = new Task($id1, Title::fromString('Task 1'), Description::fromString('Description 1'));
-        $this->task2 = new Task($this->id2, Title::fromString('Task 2'), Description::fromString('Description 2'));
+        $this->task1 = new RegisteredTask($id1, Title::fromString('Task 1'), Description::fromString('Description 1'));
+        $this->task2 = new RegisteredTask($this->id2, Title::fromString('Task 2'), Description::fromString('Description 2'));
     }
 
 

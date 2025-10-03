@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Application\Task\UseCases;
 
-use App\Domain\Task\Entities\Task;
+use App\Domain\Task\Entities\InsertTask;
 use App\Domain\Task\Repositories\TaskRepositoryPort;
+use App\Domain\Task\ValueObjects\Description;
+use App\Domain\Task\ValueObjects\Title;
 
 readonly class CreateTask
 {
@@ -14,9 +16,9 @@ readonly class CreateTask
     }
 
 
-    public function execute(string $id, string $title, ?string $description = null): void
+    public function execute(Title $title, ?Description $description = null): void
     {
-        $task = new Task($id, $title, $description);
-        $this->repository->save($task);
+        $task = new InsertTask($title, $description);
+        $this->repository->create($task);
     }
 }
