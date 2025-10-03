@@ -12,6 +12,29 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(Label::class)]
 class LabelTest extends TestCase
 {
+    private const string OPEN = 'offen';
+    private const string IN_PROGRESS = 'in Progress';
+    private const string COMPLETED = 'abgeschlossen';
+
+
+    #[DataProvider('factoryMethodProvider')]
+    public function testFactoryMethods(string $method, string $expected): void
+    {
+        $label = Label::$method();
+        $this->assertSame($expected, $label->asString());
+    }
+
+
+    public static function factoryMethodProvider(): array
+    {
+        return [
+            'open method' => ['open', self::OPEN],
+            'inProgress method' => ['inProgress', self::IN_PROGRESS],
+            'completed method' => ['completed', self::COMPLETED],
+        ];
+    }
+
+
     #[DataProvider('labelProvider')]
     public function testCanReturnCorrectLabel(Label $label, string $expected): void
     {
@@ -22,9 +45,9 @@ class LabelTest extends TestCase
     public static function labelProvider(): array
     {
         return [
-            'offen' => [Label::open(), 'offen'],
-            'in progress' => [Label::inProgress(), 'in Progress'],
-            'abgeschlossen' => [Label::completed(), 'abgeschlossen'],
+            self::OPEN => [Label::open(), self::OPEN],
+            'in progress' => [Label::inProgress(), self::IN_PROGRESS],
+            self::COMPLETED => [Label::completed(), self::COMPLETED],
         ];
     }
 }

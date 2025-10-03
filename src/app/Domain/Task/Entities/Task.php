@@ -21,20 +21,25 @@ class Task
         private readonly Title $title,
         private readonly ?Description $description = null
     ) {
-        if ($title->isEmpty()) {
-            throw new InvalidArgumentException(message: 'Title cannot be empty', code: 422);
-        }
+        $this->ensureTitleIsNotEmpty($title);
         $this->status = TaskStatus::Open;
     }
 
 
     public function complete(): void
     {
-        #todo hier weiter + test
-        if ($this->status->isCompleted()) {
+        if ($this->status->value === TaskStatus::Completed->value) {
             throw new DomainException(message: 'Task is already completed', code: 409);
         }
         $this->status = TaskStatus::Completed;
+    }
+
+
+    private function ensureTitleIsNotEmpty(Title $title): void
+    {
+        if ($title->isEmpty()) {
+            throw new InvalidArgumentException(message: 'Title cannot be empty', code: 422);
+        }
     }
 
 
@@ -54,4 +59,11 @@ class Task
     {
         return $this->description;
     }
+
+
+    public function getStatus(): TaskStatus
+    {
+        return $this->status;
+    }
+
 }
