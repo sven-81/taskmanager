@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\infrastructure\Persistence\Models;
+
+use App\Infrastructure\Persistence\Models\Task;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+
+#[CoversClass(Task::class)]
+class TaskTest extends TestCase
+{
+    public function testFillableAttributesAreDefined(): void
+    {
+        $task = new Task();
+
+        $this->assertEquals(
+            ['id', 'title', 'description'],
+            $task->getFillable()
+        );
+    }
+}

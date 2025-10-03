@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Task\Repositories;
 
 use App\Domain\Task\Entities\Task;
+use App\Domain\Task\Entities\Tasks;
 
 interface TaskRepositoryPort
 {
@@ -14,5 +15,5 @@ interface TaskRepositoryPort
     public function findById(string $id): ?Task;
 
 
-    public function getAll(): array;
+    public function getAll(): Tasks;
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Task\Entities;
+namespace Tests\Unit;
 
 use App\Domain\Task\Entities\Task;
 use App\Domain\Task\Entities\Tasks;
@@ -20,17 +20,15 @@ class TasksTest extends TestCase
 
     private Task $task2;
 
-    private Id $id1;
-
     private Id $id2;
 
 
     protected function setUp(): void
     {
-        $this->id1 = Id::fromInt(1);
+        $id1 = Id::fromInt(1);
         $this->id2 = Id::fromInt(2);
 
-        $this->task1 = new Task($this->id1, Title::fromString('Task 1'), Description::fromString('Description 1'));
+        $this->task1 = new Task($id1, Title::fromString('Task 1'), Description::fromString('Description 1'));
         $this->task2 = new Task($this->id2, Title::fromString('Task 2'), Description::fromString('Description 2'));
     }
 

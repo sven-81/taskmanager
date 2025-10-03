@@ -3,6 +3,7 @@
 namespace Tests\Unit;
 
 use App\Application\Task\UseCases\ShowTask;
+use App\Domain\Task\Entities\Tasks;
 use App\Infrastructure\Persistence\TaskRepository;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Tests\TestCase;
@@ -16,7 +17,7 @@ class ShowTaskTest extends TestCase
         $repositoryMock = $this->createMock(TaskRepository::class);
         $repositoryMock->expects($this->once())
             ->method('getAll')
-            ->willReturn([]);
+            ->willReturn(Tasks::create());
 
         $useCase = new ShowTask($repositoryMock);
         $useCase->execute();

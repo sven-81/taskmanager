@@ -6,6 +6,7 @@ namespace App\Domain\Task\Entities;
 
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\Id;
+use App\Domain\Task\ValueObjects\Label;
 use App\Domain\Task\ValueObjects\TaskStatus;
 use App\Domain\Task\ValueObjects\Title;
 use DomainException;
@@ -64,6 +65,12 @@ class Task
     public function getStatus(): TaskStatus
     {
         return $this->status;
+    }
+
+
+    public function getStatusLabel(): Label
+    {
+        return $this->status->label();
     }
 
 }

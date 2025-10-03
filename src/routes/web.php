@@ -5,4 +5,4 @@ use App\Infrastructure\Http\Controllers\IndexController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [IndexController::class, 'index']);
-Route::get('/add', [AddController::class, 'add']);
+Route::post('/add', [AddController::class, 'add'])->name(name: 'add');

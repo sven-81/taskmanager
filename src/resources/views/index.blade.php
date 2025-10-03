@@ -85,19 +85,69 @@
         button.submit-btn:hover {
             background: #0056b3;
         }
+
+        .create-task-toggle {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 0.5rem;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 1rem;
+        }
+
+        .toggle-header {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .toggle-header h2 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .toggle-header .arrow {
+            display: inline-block;
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Rotate arrow when open */
+        .create-task-toggle[open] .arrow {
+            transform: rotate(90deg);
+        }
+
     </style>
 </head>
 <body>
 <h1>Taskmanager</h1>
+<details class="create-task-toggle">
+    <summary class="toggle-header">
+        <h2>Neue Aufgabe <span class="arrow">&#9654;</span></h2>
+    </summary>
 
+    <div class="create-task">
+        <form class="new-task-form" method="POST" action="{{ route('add') }}">
+            @csrf
+            <input type="text" name="title" placeholder="Neuer Task..." required>
+            <input type="text" name="description" placeholder="Beschreibung der neuen Aufgabe..." required>
+            <button class="submit-btn" type="submit">Hinzufügen</button>
+        </form>
+    </div>
+</details>
 <div class="task-list">
     @foreach($tasks as $task)
         <div class="task">
-            <h2>
-                {{ $task['title']}}
-            </h2>
+            <h3>
+                {{$task->getTitle()->asString()}}
+            </h3>
             <p>
-                {{ $task['description']}}
+                {{ optional($task->getDescription())->asString() }}
+            </p>
+            <p>
+                {{ $task->getStatusLabel()->asString() }}
             </p>
 
 
