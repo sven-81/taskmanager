@@ -5,17 +5,17 @@ namespace App\Infrastructure\Http\Controllers;
 use App\Application\Task\UseCases\CreateTask;
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\Title;
-use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
-class AddController extends Controller
+class CreateController extends Controller
 {
     public function __construct(private readonly CreateTask $createTask)
     {
     }
 
 
-    public function add(Request $request): JsonResponse
+    public function add(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'title' => 'required|string|max:255',
@@ -24,10 +24,20 @@ class AddController extends Controller
 
         $this->createTask->execute(
             Title::fromString($data['title']),
-            description: Description::fromString($data['description'])
+            description: $this->getDescription($data['description'])
         );
 
-        return response()->json(['message' => 'Task created'], 201);
+        return redirect()->route('tasks.index')->with('success', 'Aufgabe wurde angelegt!');
+    }
+
+
+    private function getDescription($inputDescription): ?Description
+    {
+        if (!$inputDescription) {
+            return null;
+        }
+
+        return Description::fromString($inputDescription);
     }
 }
 

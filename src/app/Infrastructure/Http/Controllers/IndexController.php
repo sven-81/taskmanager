@@ -19,6 +19,6 @@ class IndexController extends Controller
     {
         $tasks = new ShowTask($this->repository)->execute();
 
-        return view('index', compact('tasks'));
+        return view('tasks.index', compact('tasks'));
     }
 }
