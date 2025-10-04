@@ -9,22 +9,24 @@ use App\Domain\Task\ValueObjects\Id;
 use App\Infrastructure\Persistence\Models\Task;
 use App\Infrastructure\Persistence\TaskRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Tests\TestCase;
 
+#[CoversNothing]
 class DeleteTaskTest extends TestCase
 {
     use RefreshDatabase;
 
     public function testDeleteTasks(): void
     {
-        Task::create([
+        $taskModel = Task::create([
             'title' => 'Test one',
             'description' => 'Test description',
             'status' => 'open',
             'deleted_at' => null,
         ]);
 
-        $id = Id::fromInt(1);
+        $id = Id::fromInt($taskModel->id);
 
         $repository = new TaskRepository();
         $useCase = new DeleteTask($repository);

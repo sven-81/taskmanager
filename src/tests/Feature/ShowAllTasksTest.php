@@ -14,8 +14,10 @@ use App\Domain\Task\ValueObjects\Title;
 use App\Infrastructure\Persistence\Models\Task;
 use App\Infrastructure\Persistence\TaskRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Tests\TestCase;
 
+#[CoversNothing]
 class ShowAllTasksTest extends TestCase
 {
     use RefreshDatabase;
@@ -31,27 +33,27 @@ class ShowAllTasksTest extends TestCase
     public function testShowTasks(): void
     {
         #oder Task::create
-        Task::factory()->create([
+        $taskModel1 = Task::factory()->create([
             'title' => 'Test one',
             'description' => 'Test description',
             'status' => 'open',
         ]);
 
-        Task::factory()->create([
+        $taskModel2 = Task::factory()->create([
             'title' => 'Test 2',
             'description' => null,
             'status' => 'in progress',
         ]);
 
         $task1 = new RegisteredTask(
-            Id::fromInt(1),
+            Id::fromInt($taskModel1->id),
             Title::fromString('Test one'),
             Description::fromString('Test description'),
             TaskStatus::Open
         );
 
         $task2 = new RegisteredTask(
-            Id::fromInt(2),
+            Id::fromInt($taskModel2->id),
             Title::fromString('Test 2'),
             null,
             TaskStatus::InProgress
@@ -65,7 +67,7 @@ class ShowAllTasksTest extends TestCase
         $useCase = new ShowTask($repository);
         $tasks = $useCase->execute();
 
-        $this->assertEquals($expected, $tasks);
+        $this->assertEqualsCanonicalizing($expected, $tasks);
     }
 
 }

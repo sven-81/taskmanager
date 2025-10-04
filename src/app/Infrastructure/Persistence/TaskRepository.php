@@ -19,15 +19,15 @@ class TaskRepository implements TaskRepositoryPort
     public function findById(Id $id): ?RegisteredTask
     {
         $model = EloquentTaskModel::find($id->asInt());
-        if (!$model instanceof RegisteredTask) {
+        if (!$model) {
             return null;
         }
 
         return new RegisteredTask(
-            Id::fromInt($model->getId()),
-            Title::fromString($model->getTitle()),
-            Description::fromString($model->getDescription()),
-            TaskStatus::tryFrom($model->getStatus())
+            Id::fromInt($model->id),
+            Title::fromString($model->title),
+            Description::fromString($model->description),
+            TaskStatus::tryFrom($model->status)
         );
     }
 
@@ -73,10 +73,16 @@ class TaskRepository implements TaskRepositoryPort
 
     public function delete(Id $id): void
     {
-        $model = EloquentTaskModel::find($id->asInt());
+        $task = EloquentTaskModel::findOrFail($id->asInt());
+        $task->delete();
+    }
 
-        if ($model) {
-            $model->delete();
-        }
+
+    public function changeStatus(Id $id, TaskStatus $taskStatus): void
+    {
+        EloquentTaskModel::where('id', $id->asInt())
+            ->update([
+                'status' => $taskStatus->value,
+            ]);
     }
 }

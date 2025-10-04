@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-
 namespace Tests\Unit\Domain\Task\ValueObjects;
 
 use App\Domain\Task\ValueObjects\Id;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

@@ -9,6 +9,7 @@ use App\Domain\Task\Entities\InsertTask;
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\TaskStatus;
 use App\Domain\Task\ValueObjects\Title;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 

@@ -149,7 +149,28 @@
             <p>
                 {{ $task->getStatusLabel()->asString() }}
             </p>
+            <div class="actions">
+                <form method="POST" action="{{ route('tasks.edit', $task->getId()->asInt()) }}">
+                    @csrf
+                    @method('PATCH')
+                    <button title="Status ändern">
+                        @if($task->statusAsString() === 'open')
+                            ➡️
+                        @elseif($task->statusAsString() === 'in progress')
+                            🔄
+                        @else
+                            ✅
+                        @endif
+                    </button>
+                </form>
 
+
+                <form method="POST" action="{{ route('tasks.destroy', $task->getId()->asInt()) }}">
+                    @csrf
+                    @method('DELETE')
+                    <button title="Löschen">🗑️</button>
+                </form>
+            </div>
 
             {{--            <div class="description {{ $task->status === 'done' ? 'done' : '' }}">
                             {{ $task->description }}

@@ -1,6 +1,6 @@
 <?php
 
-namespace app\Infrastructure\Providers;
+namespace App\Infrastructure\Providers;
 
 use App\Domain\Task\Repositories\TaskRepositoryPort;
 use App\Infrastructure\Persistence\TaskRepository;

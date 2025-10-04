@@ -12,8 +12,10 @@ use App\Domain\Task\ValueObjects\Title;
 use App\Infrastructure\Persistence\Models\Task;
 use App\Infrastructure\Persistence\TaskRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Tests\TestCase;
 
+#[CoversNothing]
 class EditTaskTest extends TestCase
 {
     use RefreshDatabase;

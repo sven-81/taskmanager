@@ -25,4 +25,13 @@ enum TaskStatus: string
     {
         return array_column(self::cases(), column_key: 'value');
     }
+
+
+    public function next(): self
+    {
+        return match ($this) {
+            self::Open => self::InProgress,
+            self::InProgress, self::Completed => self::Completed,
+        };
+    }
 }

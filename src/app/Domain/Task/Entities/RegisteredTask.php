@@ -60,4 +60,15 @@ class RegisteredTask
         return $this->status->label();
     }
 
+
+    public function statusAsString(): string
+    {
+        return $this->status->value;
+    }
+
+
+    public function moveForward(): void
+    {
+        $this->status = $this->status->next();
+    }
 }
