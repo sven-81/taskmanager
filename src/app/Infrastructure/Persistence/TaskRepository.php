@@ -2,8 +2,8 @@
 
 namespace App\Infrastructure\Persistence;
 
-use App\Domain\Task\Entities\InsertTask;
 use App\Domain\Task\Entities\RegisteredTask;
+use App\Domain\Task\Entities\UnpersistedTask;
 use App\Domain\Task\Repositories\TaskRepositoryPort;
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\Id;
@@ -27,7 +27,7 @@ class TaskRepository implements TaskRepositoryPort
             return null;
         }
 
-        return new RegisteredTask(
+        return RegisteredTask::rehydrate(
             Id::fromInt($model->id),
             Title::fromString($model->title),
             Description::fromString($model->description),
@@ -42,7 +42,7 @@ class TaskRepository implements TaskRepositoryPort
             ->paginate(self::MAX_ITEMS_PER_PAGE);
 
         $entities = $paginator->getCollection()->map(function ($model) {
-            return new RegisteredTask(
+            return RegisteredTask::rehydrate(
                 Id::fromInt($model->id),
                 Title::fromString($model->title),
                 $model->description !== null ? Description::fromString($model->description) : null,
@@ -56,7 +56,7 @@ class TaskRepository implements TaskRepositoryPort
     }
 
 
-    public function create(InsertTask $task): void
+    public function create(UnpersistedTask $task): void
     {
         EloquentTaskModel::create(
             [
@@ -84,7 +84,7 @@ class TaskRepository implements TaskRepositoryPort
     }
 
 
-    public function update(Id $id, InsertTask $task): void
+    public function update(Id $id, UnpersistedTask $task): void
     {
         EloquentTaskModel::where('id', $id->asInt())
             ->update([

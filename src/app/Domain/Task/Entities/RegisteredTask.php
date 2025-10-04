@@ -13,12 +13,22 @@ use DomainException;
 
 class RegisteredTask
 {
-    public function __construct(
+    private function __construct(
         private readonly Id $id,
         private readonly Title $title,
-        private readonly ?Description $description = null,
-        private TaskStatus $status = TaskStatus::Open
+        private readonly ?Description $description,
+        private TaskStatus $status
     ) {
+    }
+
+
+    public static function rehydrate(
+        Id $id,
+        Title $title,
+        ?Description $description = null,
+        TaskStatus $status = TaskStatus::Open
+    ): self {
+        return new self($id, $title, $description, $status);
     }
 
 

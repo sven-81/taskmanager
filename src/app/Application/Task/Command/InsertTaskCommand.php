@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Task\Entities;
+namespace App\Application\Task\Command;
 
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\TaskStatus;
 use App\Domain\Task\ValueObjects\Title;
 use InvalidArgumentException;
 
-class InsertTask
+class InsertTaskCommand
 {
     private TaskStatus $status;
 

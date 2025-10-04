@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Application\Task\UseCases;
 
-use App\Domain\Task\Entities\InsertTask;
+use App\Application\Task\Command\InsertTaskCommand;
+use App\Domain\Task\Entities\UnpersistedTask;
 use App\Domain\Task\Repositories\TaskRepositoryPort;
 use App\Domain\Task\ValueObjects\Id;
 
@@ -19,8 +20,10 @@ readonly class EditTask
     }
 
 
-    public function execute(Id $id, InsertTask $task): void
+    public function execute(Id $id, InsertTaskCommand $command): void
     {
+        $task = UnpersistedTask::from($command);
+
         $this->repository->update($id, $task);
     }
 }
