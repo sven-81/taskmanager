@@ -1,4 +1,6 @@
 PROJECT_NAME=laravel-app
+SAIL=./vendor/bin/sail
+
 
 init:
 	@docker compose run --rm laravel bash -c "composer create-project laravel/laravel src && cd src && php artisan sail:install --with=mariadb"
@@ -6,23 +8,26 @@ init:
 	@echo "Laravel Projekt erfolgreich initialisiert. Starte mit 'make up'."
 
 up:
-	cd src && ./vendor/bin/sail up -d
+	cd src && $(SAIL) up -d
 
 down:
-	cd src && ./vendor/bin/sail down
+	cd src && $(SAIL) down
 
 bash:
-	cd src && ./vendor/bin/sail bash
+	cd src && $(SAIL) bash
 
 migrate:
-	cd src && ./vendor/bin/sail artisan migrate
+	cd src && $(SAIL) artisan migrate
 
 fresh:
-	cd src && ./vendor/bin/sail artisan migrate:fresh --seed
+	cd src && $(SAIL) artisan migrate:fresh --seed
 
 logs:
-	cd src && ./vendor/bin/sail logs -f
+	cd src && $(SAIL) logs -f
 
+
+coverage:
+	cd src && $(SAIL) exec laravel.test php -d xdebug.mode=coverage ./vendor/bin/phpunit --coverage-text
 
 #=================== Composer ================================
 

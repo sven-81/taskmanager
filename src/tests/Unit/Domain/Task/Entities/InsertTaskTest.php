@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 
+namespace Tests\Unit\Domain\Task\Entities;
+
 use App\Domain\Task\Entities\InsertTask;
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\TaskStatus;

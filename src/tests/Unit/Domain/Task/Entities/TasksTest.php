@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit;
+namespace Tests\Unit\Domain\Task\Entities;
 
 use App\Domain\Task\Entities\RegisteredTask;
 use App\Domain\Task\Entities\Tasks;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit;
+namespace Tests\Unit\Application\Task\UseCases;
 
 use App\Application\Task\UseCases\ShowTask;
 use App\Domain\Task\Entities\Tasks;

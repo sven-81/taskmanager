@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 
+namespace Tests\Unit\Domain\Task\ValueObjects;
+
 use App\Domain\Task\ValueObjects\Label;
 use App\Domain\Task\ValueObjects\TaskStatus;
 use PHPUnit\Framework\Attributes\CoversClass;

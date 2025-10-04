@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit;
+namespace Tests\Unit\Domain\Task\ValueObjects;
 
 use App\Domain\Task\ValueObjects\Description;
 use PHPUnit\Framework\Attributes\CoversClass;
