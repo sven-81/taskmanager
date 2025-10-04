@@ -1,14 +1,14 @@
 @props(['task'])
 
 @php
-    $id = $task->getId()->asInt();
-    $title = e($task->getTitle()->asString());
-    $description = optional($task->getDescription())?->asString();
-    $status = $task->statusAsString();
+    $id = $task->getId();
+    $title = $task->getTitle();
+    $description = $task->getDescription();
+    $status = $task->getStatus();
 @endphp
 
 <div class="task">
-    {{-- Titel / Beschreibung bearbeiten --}}
+    {{-- Titel | Beschreibung bearbeiten --}}
     <form method="POST" action="{{ route('tasks.edit', $id) }}">
         @csrf
         @method('PUT')
