@@ -4,17 +4,21 @@ namespace App\Infrastructure\Persistence;
 
 use App\Domain\Task\Entities\InsertTask;
 use App\Domain\Task\Entities\RegisteredTask;
-use App\Domain\Task\Entities\Tasks;
 use App\Domain\Task\Repositories\TaskRepositoryPort;
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\Id;
 use App\Domain\Task\ValueObjects\TaskStatus;
 use App\Domain\Task\ValueObjects\Title;
 use App\Infrastructure\Persistence\Models\Task as EloquentTaskModel;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 
 class TaskRepository implements TaskRepositoryPort
 {
+
+    private const string SORT = 'desc';
+    private const int MAX_ITEMS_PER_PAGE = 10;
+
 
     public function findById(Id $id): ?RegisteredTask
     {
@@ -32,30 +36,23 @@ class TaskRepository implements TaskRepositoryPort
     }
 
 
-    public function getAll(): Tasks
+    public function getAll(): LengthAwarePaginator
     {
-        $model = EloquentTaskModel::all();
+        $paginator = EloquentTaskModel::orderBy('created_at', self::SORT)
+            ->paginate(self::MAX_ITEMS_PER_PAGE);
 
-        $tasks = Tasks::create();
-
-        $model->each(function ($model) use ($tasks) {
-            if ($model->description !== null) {
-                $description = Description::fromString($model->description);
-            } else {
-                $description = null;
-            }
-
-            $tasks->add(
-                new RegisteredTask(
-                    Id::fromInt($model->id),
-                    Title::fromString($model->title),
-                    $description,
-                    TaskStatus::tryFrom($model->status)
-                )
+        $entities = $paginator->getCollection()->map(function ($model) {
+            return new RegisteredTask(
+                Id::fromInt($model->id),
+                Title::fromString($model->title),
+                $model->description !== null ? Description::fromString($model->description) : null,
+                TaskStatus::tryFrom($model->status)
             );
         });
 
-        return $tasks;
+        $paginator->setCollection($entities);
+
+        return $paginator;
     }
 
 
@@ -83,6 +80,16 @@ class TaskRepository implements TaskRepositoryPort
         EloquentTaskModel::where('id', $id->asInt())
             ->update([
                 'status' => $taskStatus->value,
+            ]);
+    }
+
+
+    public function update(Id $id, InsertTask $task): void
+    {
+        EloquentTaskModel::where('id', $id->asInt())
+            ->update([
+                'title' => $task->getTitle()->asString(),
+                'description' => $task->getDescription()?->asString(),
             ]);
     }
 }

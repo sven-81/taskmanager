@@ -6,8 +6,12 @@ namespace App\Infrastructure\Http\Controllers;
 
 use App\Application\Task\UseCases\ChangeStatusTask;
 use App\Application\Task\UseCases\EditTask;
+use App\Domain\Task\Entities\InsertTask;
+use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\Id;
+use App\Domain\Task\ValueObjects\Title;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 readonly class EditController
 {
@@ -20,6 +24,34 @@ readonly class EditController
     {
         $this->changeStatusTask->execute(Id::fromInt((int)$id));
 
-        return redirect()->route('tasks.index')->with('success', 'Der Status wurde geändert');
+        return redirect()->route('tasks.index')->with('success', 'Der Status wurde geändert.');
+    }
+
+
+    public function edit(string $id, Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        $task = new InsertTask(
+            Title::fromString($data['title']),
+            description: $this->getDescription($data['description'])
+        );
+
+        $this->editTask->execute(Id::fromInt((int)$id), $task);
+
+        return redirect()->route('tasks.index')->with('success', 'Die Aufgabe wurde geändert.');
+    }
+
+
+    private function getDescription(?string $inputDescription): ?Description
+    {
+        if (!$inputDescription) {
+            return null;
+        }
+
+        return Description::fromString($inputDescription);
     }
 }

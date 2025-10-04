@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Application\Task\UseCases;
 
+use App\Domain\Task\Entities\InsertTask;
 use App\Domain\Task\Repositories\TaskRepositoryPort;
 use App\Domain\Task\ValueObjects\Id;
 
-class EditTask
+readonly class EditTask
 {
-    private readonly TaskRepositoryPort $repository;
+    private TaskRepositoryPort $repository;
 
 
     public function __construct(TaskRepositoryPort $repository)
@@ -18,9 +19,8 @@ class EditTask
     }
 
 
-    public function execute(Id $id): void
+    public function execute(Id $id, InsertTask $task): void
     {
-        $this->repository->findById($id);
-        #todo edit - hier weiter
+        $this->repository->update($id, $task);
     }
 }

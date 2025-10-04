@@ -2,13 +2,13 @@
 
 namespace Tests\Unit\Application\Task\UseCases;
 
-use App\Application\Task\UseCases\ShowTask;
+use App\Application\Task\UseCases\ShowTasks;
 use App\Domain\Task\Entities\Tasks;
 use App\Infrastructure\Persistence\TaskRepository;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Tests\TestCase;
 
-#[CoversClass(ShowTask::class)]
+#[CoversClass(ShowTasks::class)]
 class ShowTaskTest extends TestCase
 {
 
@@ -19,7 +19,7 @@ class ShowTaskTest extends TestCase
             ->method('getAll')
             ->willReturn(Tasks::create());
 
-        $useCase = new ShowTask($repositoryMock);
+        $useCase = new ShowTasks($repositoryMock);
         $useCase->execute();
     }
 }

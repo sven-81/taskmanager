@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\Task\UseCases\ShowTask;
+use App\Application\Task\UseCases\ShowTasks;
 use App\Domain\Task\Entities\RegisteredTask;
 use App\Domain\Task\Entities\Tasks;
 use App\Domain\Task\ValueObjects\Description;
@@ -64,7 +64,7 @@ class ShowAllTasksTest extends TestCase
         $expected->add($task2);
 
         $repository = new TaskRepository();
-        $useCase = new ShowTask($repository);
+        $useCase = new ShowTasks($repository);
         $tasks = $useCase->execute();
 
         $this->assertEqualsCanonicalizing($expected, $tasks);

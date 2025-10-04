@@ -31,7 +31,7 @@ class CreateController extends Controller
     }
 
 
-    private function getDescription($inputDescription): ?Description
+    private function getDescription(?string $inputDescription): ?Description
     {
         if (!$inputDescription) {
             return null;

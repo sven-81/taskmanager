@@ -9,6 +9,7 @@ use App\Domain\Task\Entities\RegisteredTask;
 use App\Domain\Task\Entities\Tasks;
 use App\Domain\Task\ValueObjects\Id;
 use App\Domain\Task\ValueObjects\TaskStatus;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 interface TaskRepositoryPort
 {
@@ -21,8 +22,11 @@ interface TaskRepositoryPort
     public function delete(Id $id): void;
 
 
-    public function getAll(): Tasks;
+    public function getAll(): LengthAwarePaginator;
 
 
     public function changeStatus(Id $id, TaskStatus $taskStatus): void;
+
+
+    public function update(Id $id, InsertTask $task): void;
 }

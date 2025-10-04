@@ -2,7 +2,7 @@
 
 namespace App\Infrastructure\Http\Controllers;
 
-use App\Application\Task\UseCases\ShowTask;
+use App\Application\Task\UseCases\ShowTasks;
 use App\Domain\Task\Repositories\TaskRepositoryPort;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -17,7 +17,7 @@ class IndexController extends Controller
 
     public function index(): Factory|View
     {
-        $tasks = new ShowTask($this->repository)->execute();
+        $tasks = new ShowTasks($this->repository)->execute();
 
         return view('tasks.index', compact('tasks'));
     }

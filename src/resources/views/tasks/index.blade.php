@@ -140,15 +140,25 @@
 <div class="task-list">
     @foreach($tasks as $task)
         <div class="task">
-            <h3>
-                {{$task->getTitle()->asString()}}
-            </h3>
-            <p>
-                {{ optional($task->getDescription())->asString() }}
-            </p>
-            <p>
-                {{ $task->getStatusLabel()->asString() }}
-            </p>
+            {{--            <h3>
+                            {{$task->getTitle()->asString()}}
+                        </h3>
+                        <p>
+                            {{ optional($task->getDescription())->asString() }}
+                        </p>
+                        <p>
+                            {{ $task->getStatusLabel()->asString() }}
+                        </p>--}}
+            <form method="POST" action="{{ route('tasks.edit', $task->getId()->asInt()) }}">
+                @csrf
+                @method('PUT')
+
+                <input type="text" name="title" value="{{ $task->getTitle()->asString() }}">
+                <input type="text" name="description" value="{{ optional($task->getDescription())->asString() }}">
+
+                <button type="submit">Speichern</button>
+            </form>
+
             <div class="actions">
                 <form method="POST" action="{{ route('tasks.edit', $task->getId()->asInt()) }}">
                     @csrf
@@ -198,12 +208,9 @@
                         </div>--}}
         </div>
     @endforeach
+    @if ($tasks->hasPages())
+        {{ $tasks->links() }}
+    @endif
 </div>
-
-{{--<form class="new-task-form" method="POST" action="{{ route('tasks.store') }}">
-    @csrf
-    <input type="text" name="description" placeholder="Neuer Task..." required>
-    <button class="submit-btn" type="submit">Hinzufügen</button>
-</form>--}}
 </body>
 </html>
