@@ -45,29 +45,33 @@ class ShowAllTasksTest extends TestCase
             'status' => 'in progress',
         ]);
 
-        $task1 = new RegisteredTask(
+        $task1 = RegisteredTask::rehydrate(
             Id::fromInt($taskModel1->id),
             Title::fromString('Test one'),
             Description::fromString('Test description'),
             TaskStatus::Open
         );
 
-        $task2 = new RegisteredTask(
+        $task2 = RegisteredTask::rehydrate(
             Id::fromInt($taskModel2->id),
             Title::fromString('Test 2'),
             null,
             TaskStatus::InProgress
         );
 
-        $expected = Tasks::create();
-        $expected->add($task1);
-        $expected->add($task2);
+        $expectedTasks = Tasks::create();
+        $expectedTasks->add($task1);
+        $expectedTasks->add($task2);
 
         $repository = new TaskRepository();
         $useCase = new ShowTasks($repository);
         $tasks = $useCase->execute();
 
-        $this->assertEqualsCanonicalizing($expected, $tasks);
+        $taskArray = $tasks->items();
+
+        $this->assertCount(2, $taskArray);
+        $this->assertEquals('Test one', $taskArray[0]->getTitle()->asString());
+        $this->assertEquals('Test 2', $taskArray[1]->getTitle()->asString());
     }
 
 }

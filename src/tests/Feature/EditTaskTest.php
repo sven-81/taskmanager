@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Application\Task\Command\InsertTaskCommand;
 use App\Application\Task\UseCases\EditTask;
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\Id;
@@ -18,31 +19,45 @@ use Tests\TestCase;
 #[CoversNothing]
 class EditTaskTest extends TestCase
 {
+    private EditTask $useCase;
+
+    private $model;
+
+    private Title $title;
+
+    private Id $id;
+
     use RefreshDatabase;
 
-    public function testCreateCanEditTask(): void
+
+    protected function setUp(): void
     {
-        Task::create([
-            'id' => 22,
+        parent::setUp();
+        $repository = new TaskRepository();
+        $this->useCase = new EditTask($repository);
+
+        $this->model = Task::create([
             'title' => 'Test one',
             'description' => 'Test description',
             'status' => 'open',
             'deleted_at' => null,
         ]);
 
+        $this->title = Title::fromString('Test something');
+        $this->id = Id::fromInt($this->model->id);
+    }
 
-        $title = Title::fromString('Test something');
+
+    public function testCreateCanEditTask(): void
+    {
         $description = Description::fromString('Test else');
 
-        $repository = new TaskRepository();
-        $useCase = new EditTask($repository);
-        $id = Id::fromInt(22);
-
-        $useCase->execute($id);
+        $command = InsertTaskCommand::from($this->title, $description);
+        $this->useCase->execute($this->id, $command);
 
         $this->assertDatabaseHas('tasks', [
-                'id' => 22,
-                'title' => $title->asString(),
+                'id' => $this->model->id,
+                'title' => $this->title->asString(),
                 'description' => $description->asString(),
                 'status' => TaskStatus::Open,
             ]
@@ -50,39 +65,18 @@ class EditTaskTest extends TestCase
     }
 
 
-    public function testCanChangeStatus(): void
+    public function testDescriptionCanBeRemoved(): void
     {
-        Task::create([
-            'id' => 22,
-            'title' => 'Test one',
-            'description' => 'Test description',
-            'status' => 'open',
-            'deleted_at' => null,
-        ]);
-
-
-        $title = Title::fromString('Test something');
-        $description = Description::fromString('Test else');
-
-        $repository = new TaskRepository();
-        $useCase = new EditTask($repository);
-        $id = Id::fromInt(22);
-
-        $useCase->execute($id);
+        $command = InsertTaskCommand::from($this->title);
+        $this->useCase->execute($this->id, $command);
 
         $this->assertDatabaseHas('tasks', [
-                'id' => 22,
-                'title' => $title->asString(),
-                'description' => $description->asString(),
-                'status' => TaskStatus::Completed,
+                'id' => $this->model->id,
+                'title' => $this->title->asString(),
+                'description' => null,
+                'status' => TaskStatus::Open,
             ]
         );
-    }
-
-
-    public function testEditTasksAndRemoveDescription(): void
-    {
-        #todo
     }
 
 }

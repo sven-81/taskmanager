@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 
-namespace Tests\Unit\Domain\Task\Entities;
+namespace Application\Task\Command;
 
-use App\Application\Task\Command\InsertTask;
+use App\Application\Task\Command\InsertTaskCommand;
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\TaskStatus;
 use App\Domain\Task\ValueObjects\Title;
@@ -13,14 +13,14 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(InsertTask::class)]
+#[CoversClass(InsertTaskCommand::class)]
 class InsertTaskTest extends TestCase
 {
     private Title $title;
 
     private Description $description;
 
-    private InsertTask $task;
+    private InsertTaskCommand $task;
 
 
     protected function setUp(): void
@@ -28,7 +28,7 @@ class InsertTaskTest extends TestCase
         $this->title = Title::fromString('Test Title');
         $this->description = Description::fromString('Test Description');
 
-        $this->task = new InsertTask($this->title, $this->description);
+        $this->task = new InsertTaskCommand($this->title, $this->description);
     }
 
 
@@ -46,7 +46,7 @@ class InsertTaskTest extends TestCase
 
     public function testGetDescriptionReturnsNullIfNotSet(): void
     {
-        $emptyDescriptionTask = new InsertTask($this->title);
+        $emptyDescriptionTask = new InsertTaskCommand($this->title);
         $this->assertNull($emptyDescriptionTask->getDescription());
     }
 
@@ -55,13 +55,13 @@ class InsertTaskTest extends TestCase
     {
         $this->expectExceptionObject(new InvalidArgumentException('Title cannot be empty', 422));
 
-        new InsertTask(Title::fromString(title: ''));
+        new InsertTaskCommand(Title::fromString(title: ''));
     }
 
 
     public function testStatusIsOpenByDefault(): void
     {
-        $task = new InsertTask($this->title);
+        $task = new InsertTaskCommand($this->title);
 
         $this->assertSame(TaskStatus::Open, $task->getStatus());
     }

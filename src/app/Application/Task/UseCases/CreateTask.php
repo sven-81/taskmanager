@@ -19,7 +19,7 @@ readonly class CreateTask
 
     public function execute(Title $title, ?Description $description = null): void
     {
-        $command = new InsertTaskCommand($title, $description);
+        $command = InsertTaskCommand::from($title, $description);
         $task = UnpersistedTask::from($command);
 
         $this->repository->create($task);

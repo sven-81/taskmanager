@@ -14,12 +14,20 @@ class InsertTaskCommand
     private TaskStatus $status;
 
 
-    public function __construct(
+    private function __construct(
         private readonly Title $title,
         private readonly ?Description $description = null
     ) {
         $this->status = TaskStatus::Open;
         $this->ensureTitleIsNotEmpty($title);
+    }
+
+
+    public static function from(
+        Title $title,
+        ?Description $description = null
+    ): self {
+        return new self($title, $description);
     }
 
 

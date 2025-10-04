@@ -3,8 +3,8 @@
 namespace Tests\Unit\Application\Task\UseCases;
 
 use App\Application\Task\UseCases\ShowTasks;
-use App\Domain\Task\Entities\Tasks;
 use App\Infrastructure\Persistence\TaskRepository;
+use Illuminate\Pagination\LengthAwarePaginator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Tests\TestCase;
 
@@ -14,10 +14,11 @@ class ShowTaskTest extends TestCase
 
     public function testExecuteCallsRepositoryGetAll(): void
     {
+        $paginatorMock = $this->createMock(LengthAwarePaginator::class);
         $repositoryMock = $this->createMock(TaskRepository::class);
         $repositoryMock->expects($this->once())
             ->method('getAll')
-            ->willReturn(Tasks::create());
+            ->willReturn($paginatorMock);
 
         $useCase = new ShowTasks($repositoryMock);
         $useCase->execute();

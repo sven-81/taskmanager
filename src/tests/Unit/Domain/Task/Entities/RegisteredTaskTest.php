@@ -31,7 +31,7 @@ class RegisteredTaskTest extends TestCase
         $this->title = Title::fromString('Test Title');
         $this->description = Description::fromString('Test Description');
 
-        $this->task = new RegisteredTask($this->id, $this->title, $this->description);
+        $this->task = RegisteredTask::rehydrate($this->id, $this->title, $this->description);
     }
 
 
@@ -55,14 +55,14 @@ class RegisteredTaskTest extends TestCase
 
     public function testGetDescriptionReturnsNullIfNotSet(): void
     {
-        $emptyDescriptionTask = new RegisteredTask($this->id, $this->title, null);
+        $emptyDescriptionTask = RegisteredTask::rehydrate($this->id, $this->title, null);
         $this->assertNull($emptyDescriptionTask->getDescription());
     }
 
 
     public function testStatusIsOpenByDefault(): void
     {
-        $task = new RegisteredTask($this->id, $this->title);
+        $task = RegisteredTask::rehydrate($this->id, $this->title);
 
         $this->assertSame(TaskStatus::Open, $task->getStatus());
     }
@@ -70,7 +70,7 @@ class RegisteredTaskTest extends TestCase
 
     public function testCompleteChangesStatusToCompleted(): void
     {
-        $task = new RegisteredTask($this->id, $this->title);
+        $task = RegisteredTask::rehydrate($this->id, $this->title);
         $this->assertSame(TaskStatus::Open, $task->getStatus());
 
         $task->complete();
@@ -81,7 +81,7 @@ class RegisteredTaskTest extends TestCase
 
     public function testCompleteThrowsExceptionIfStatusIsOpen(): void
     {
-        $task = new RegisteredTask($this->id, $this->title);
+        $task = RegisteredTask::rehydrate($this->id, $this->title);
         $task->complete();
 
         $this->expectExceptionObject(new DomainException('Task is already completed', 409));

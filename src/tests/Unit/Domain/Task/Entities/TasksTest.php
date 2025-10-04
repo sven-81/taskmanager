@@ -28,8 +28,16 @@ class TasksTest extends TestCase
         $id1 = Id::fromInt(1);
         $this->id2 = Id::fromInt(2);
 
-        $this->task1 = new RegisteredTask($id1, Title::fromString('Task 1'), Description::fromString('Description 1'));
-        $this->task2 = new RegisteredTask($this->id2, Title::fromString('Task 2'), Description::fromString('Description 2'));
+        $this->task1 = RegisteredTask::rehydrate(
+            $id1,
+            Title::fromString('Task 1'),
+            Description::fromString('Description 1')
+        );
+        $this->task2 = RegisteredTask::rehydrate(
+            $this->id2,
+            Title::fromString('Task 2'),
+            Description::fromString('Description 2')
+        );
     }
 
 
