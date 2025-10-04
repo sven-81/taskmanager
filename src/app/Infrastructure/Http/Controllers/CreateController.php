@@ -15,7 +15,7 @@ class CreateController extends Controller
     }
 
 
-    public function add(Request $request): RedirectResponse
+    public function create(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'title' => 'required|string|max:255',

@@ -7,7 +7,7 @@ use App\Infrastructure\Http\Controllers\IndexController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [IndexController::class, 'index'])->name('tasks.index');
-Route::post('/create', [CreateController::class, 'add'])->name(name: 'tasks.create');
-Route::delete('/{id}', [DeleteController::class, 'delete'])->name(name: 'tasks.destroy');
-Route::patch('/{id}', [EditController::class, 'changeStatus'])->name(name: 'tasks.edit');
-Route::put('/{id}', [EditController::class, 'edit'])->name(name: 'tasks.edit');
+Route::post('/tasks', [CreateController::class, 'create'])->name(name: 'tasks.create');
+Route::patch('/tasks/{id}/status', [EditController::class, 'changeStatus'])->name(name: 'tasks.status');
+Route::put('/tasks/{id}', [EditController::class, 'edit'])->name(name: 'tasks.edit');
+Route::delete('/tasks/{id}', [DeleteController::class, 'delete'])->name(name: 'tasks.delete');
