@@ -7,6 +7,7 @@ use App\Infrastructure\Persistence\TaskRepository;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 
+/** @codeCoverageIgnore */
 class AppServiceProvider extends ServiceProvider
 {
     /**

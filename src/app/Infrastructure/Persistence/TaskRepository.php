@@ -30,7 +30,7 @@ class TaskRepository implements TaskRepositoryPort
         return RegisteredTask::rehydrate(
             Id::fromInt($model->id),
             Title::fromString($model->title),
-            Description::fromString($model->description),
+            $this->getDescription($model),
             TaskStatus::tryFrom($model->status)
         );
     }
@@ -45,7 +45,7 @@ class TaskRepository implements TaskRepositoryPort
             return RegisteredTask::rehydrate(
                 Id::fromInt($model->id),
                 Title::fromString($model->title),
-                $model->description !== null ? Description::fromString($model->description) : null,
+                $this->getDescription($model),
                 TaskStatus::tryFrom($model->status)
             );
         });
@@ -91,5 +91,15 @@ class TaskRepository implements TaskRepositoryPort
                 'title' => $task->getTitle()->asString(),
                 'description' => $task->getDescription()?->asString(),
             ]);
+    }
+
+
+    private function getDescription(object $model): ?Description
+    {
+        if ($model->description !== null) {
+            return Description::fromString($model->description);
+        }
+
+        return null;
     }
 }

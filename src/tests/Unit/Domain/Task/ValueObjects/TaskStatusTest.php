@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-
 namespace Tests\Unit\Domain\Task\ValueObjects;
 
 use App\Domain\Task\ValueObjects\Label;
@@ -36,5 +35,22 @@ class TaskStatusTest extends TestCase
         $expected = ['open', 'in progress', 'completed'];
 
         $this->assertSame($expected, TaskStatus::values());
+    }
+
+
+    #[DataProvider('nextLabelProvider')]
+    public function testCanGetNext(TaskStatus $expected, TaskStatus $status): void
+    {
+        $this->assertSame($expected, $status->next());
+    }
+
+
+    public static function nextLabelProvider(): array
+    {
+        return [
+            'open' => [TaskStatus::InProgress, TaskStatus::Open],
+            'in progress' => [TaskStatus::Completed, TaskStatus::InProgress],
+            'completed' => [TaskStatus::Completed, TaskStatus::Completed],
+        ];
     }
 }

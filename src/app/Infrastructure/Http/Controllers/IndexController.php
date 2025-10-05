@@ -5,6 +5,7 @@ namespace App\Infrastructure\Http\Controllers;
 use App\Application\Task\Dto\TaskDto;
 use App\Application\Task\UseCases\ShowTasks;
 use App\Domain\Task\Repositories\TaskRepositoryPort;
+use App\Domain\Task\ValueObjects\TaskStatus;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -32,11 +33,11 @@ class IndexController extends Controller
     private function mapToDto(LengthAwarePaginator $paginator): Collection
     {
         return $paginator->getCollection()->map(function ($model) {
-            return new TaskDto(
+            return TaskDto::from(
                 $model->getId()->asInt(),
                 $model->getTitle()->asString(),
                 $model->getDescription()?->asString(),
-                $model->getStatus()->value,
+                TaskStatus::tryFrom($model->getStatus()->value),
             );
         });
     }

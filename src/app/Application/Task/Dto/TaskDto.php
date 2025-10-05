@@ -4,23 +4,23 @@ declare(strict_types=1);
 
 namespace App\Application\Task\Dto;
 
-final class TaskDto
+use App\Domain\Task\ValueObjects\TaskStatus;
+
+readonly class TaskDto
 {
-    private int $id;
 
-    private string $title;
+    private function __construct(
+        private int $id,
+        private string $title,
+        private ?string $description,
+        private TaskStatus $status
+    ) {
+    }
 
-    private ?string $description;
 
-    private string $status;
-
-
-    public function __construct(int $id, string $title, ?string $description, string $status)
+    public static function from(int $id, string $title, ?string $description, TaskStatus $status): self
     {
-        $this->id = $id;
-        $this->title = $title;
-        $this->description = $description;
-        $this->status = $status;
+        return new self($id, $title, $description, $status);
     }
 
 
@@ -42,8 +42,14 @@ final class TaskDto
     }
 
 
-    public function getStatus(): string
+    public function getStatus(): TaskStatus
     {
         return $this->status;
+    }
+
+
+    public function getStatusLabel(): string
+    {
+        return $this->status->label()->asString();
     }
 }

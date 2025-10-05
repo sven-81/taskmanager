@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\infrastructure\Persistence\Models;
+namespace Tests\Unit\Infrastructure\Persistence\Models;
 
 use App\Infrastructure\Persistence\Models\Task;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -18,6 +18,17 @@ class TaskTest extends TestCase
         $this->assertEquals(
             ['title', 'description', 'status'],
             $task->getFillable()
+        );
+    }
+
+
+    public function testCastsAreDefined(): void
+    {
+        $task = new Task();
+
+        $this->assertEquals(
+            ['id' => 'integer', 'deleted_at' => 'datetime'],
+            $task->getCasts()
         );
     }
 }

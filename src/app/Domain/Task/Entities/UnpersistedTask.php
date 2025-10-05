@@ -9,7 +9,7 @@ use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\TaskStatus;
 use App\Domain\Task\ValueObjects\Title;
 
-final class UnpersistedTask
+readonly class UnpersistedTask
 {
     private function __construct(
         private Title $title,

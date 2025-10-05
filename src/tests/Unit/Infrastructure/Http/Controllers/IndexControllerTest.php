@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\infrastructure\Http\Controllers;
+namespace Tests\Unit\Infrastructure\Http\Controllers;
 
 use App\Infrastructure\Http\Controllers\IndexController;
 use PHPUnit\Framework\Attributes\CoversClass;

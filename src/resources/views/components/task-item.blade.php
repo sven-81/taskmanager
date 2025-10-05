@@ -5,6 +5,7 @@
     $title = $task->getTitle();
     $description = $task->getDescription();
     $status = $task->getStatus();
+    $label = $task->getStatusLabel();
 @endphp
 
 <div class="task">
@@ -23,6 +24,7 @@
         <form method="POST" action="{{ route('tasks.status', $id) }}">
             @csrf
             @method('PATCH')
+            {{$label}}
             <button title="Status ändern" aria-label="Status ändern">
                 @if($status === 'open')
                     ➡️

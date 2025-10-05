@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use Tests\TestCase;
 
 #[CoversClass(ShowTasks::class)]
-class ShowTaskTest extends TestCase
+class ShowTasksTest extends TestCase
 {
 
     public function testExecuteCallsRepositoryGetAll(): void

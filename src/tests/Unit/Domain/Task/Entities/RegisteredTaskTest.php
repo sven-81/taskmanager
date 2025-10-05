@@ -87,4 +87,12 @@ class RegisteredTaskTest extends TestCase
         $this->expectExceptionObject(new DomainException('Task is already completed', 409));
         $task->complete();
     }
+
+
+    public function testCanMoveStatusForward(): void
+    {
+        $this->assertSame(TaskStatus::Open, $this->task->getStatus());
+        $this->task->moveForward();
+        $this->assertSame(TaskStatus::InProgress, $this->task->getStatus());
+    }
 }

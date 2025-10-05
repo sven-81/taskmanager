@@ -10,13 +10,15 @@ use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\Id;
 use App\Domain\Task\ValueObjects\TaskStatus;
 use App\Domain\Task\ValueObjects\Title;
+use App\Infrastructure\Http\Controllers\EditController;
 use App\Infrastructure\Persistence\Models\Task;
 use App\Infrastructure\Persistence\TaskRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Tests\TestCase;
 
-#[CoversNothing]
+#[CoversClass(TaskRepository::class)]
+#[CoversClass(EditController::class)]
 class EditTaskTest extends TestCase
 {
     private EditTask $useCase;
@@ -48,7 +50,7 @@ class EditTaskTest extends TestCase
     }
 
 
-    public function testCreateCanEditTask(): void
+    public function testCanEditTask(): void
     {
         $description = Description::fromString('Test else');
 
@@ -79,4 +81,20 @@ class EditTaskTest extends TestCase
         );
     }
 
+
+    public function testWillNotEditIfTaskIsNotFound(): void
+    {
+        $description = Description::fromString('Test else');
+
+        $command = InsertTaskCommand::from($this->title, $description);
+        $this->useCase->execute(Id::fromInt(9999999999), $command);
+
+        $this->assertDatabaseHas('tasks', [
+                'id' => $this->model->id,
+                'title' => $this->model->title,
+                'description' => $this->model->description,
+                'status' => TaskStatus::Open,
+            ]
+        );
+    }
 }

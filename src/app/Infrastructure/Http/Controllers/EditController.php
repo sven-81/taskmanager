@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Http\Controllers;
 
-use App\Application\Task\Command\InsertTask;
 use App\Application\Task\Command\InsertTaskCommand;
 use App\Application\Task\UseCases\ChangeStatusTask;
 use App\Application\Task\UseCases\EditTask;
@@ -36,7 +35,7 @@ readonly class EditController
             'description' => 'nullable|string',
         ]);
 
-        $task = new InsertTaskCommand(
+        $task = InsertTaskCommand::from(
             Title::fromString($data['title']),
             description: $this->getDescription($data['description'])
         );

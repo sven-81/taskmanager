@@ -11,13 +11,15 @@ use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\Id;
 use App\Domain\Task\ValueObjects\TaskStatus;
 use App\Domain\Task\ValueObjects\Title;
+use App\Infrastructure\Http\Controllers\IndexController;
 use App\Infrastructure\Persistence\Models\Task;
 use App\Infrastructure\Persistence\TaskRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\CoversClass;
 use Tests\TestCase;
 
-#[CoversNothing]
+#[CoversClass(TaskRepository::class)]
+#[CoversClass(IndexController::class)]
 class ShowAllTasksTest extends TestCase
 {
     use RefreshDatabase;
