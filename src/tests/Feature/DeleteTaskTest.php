@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Application\Task\UseCases\DeleteTask;
-use App\Domain\Task\ValueObjects\Id;
 use App\Infrastructure\Http\Controllers\DeleteController;
 use App\Infrastructure\Persistence\Models\Task;
 use App\Infrastructure\Persistence\TaskRepository;
@@ -20,23 +19,40 @@ class DeleteTaskTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function testDeleteTask(): void
+    private DeleteController $controller;
+
+    private object $model;
+
+
+    protected function setUp(): void
     {
-        $taskModel = Task::create([
+        parent::setUp();
+        $repository = new TaskRepository();
+        $this->controller = new DeleteController(new DeleteTask($repository));
+
+        $this->model = Task::create([
             'title' => 'Test one',
             'description' => 'Test description',
             'status' => 'open',
             'deleted_at' => null,
         ]);
+    }
 
-        $id = Id::fromInt($taskModel->id);
 
-        $repository = new TaskRepository();
-        $useCase = new DeleteTask($repository);
-        $useCase->execute($id);
+    public function testCanRouteDeleteTask(): void
+    {
+        $response = $this->delete(uri: '/tasks/' . $this->model->id);
+
+        $response->assertStatus(status: 302);
+    }
+
+
+    public function testCanDeleteTask(): void
+    {
+        $this->controller->delete($this->model->id);
 
         $this->assertSoftDeleted('tasks', [
-            'id' => $id->asInt(),
+            'id' => $this->model->id,
         ]);
     }
 
@@ -45,20 +61,10 @@ class DeleteTaskTest extends TestCase
     {
         $this->expectExceptionObject(
             new ModelNotFoundException(
-                "No query results for model"
+                'No query results for model'
             )
         );
 
-        Task::create([
-            'title' => 'Test one',
-            'description' => 'Test description',
-            'status' => 'open',
-            'deleted_at' => null,
-        ]);
-
-        $repository = new TaskRepository();
-        $useCase = new DeleteTask($repository);
-        
-        $useCase->execute(Id::fromInt(999999999));
+        $this->controller->delete(999999999);
     }
 }

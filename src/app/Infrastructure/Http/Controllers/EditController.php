@@ -12,6 +12,7 @@ use App\Domain\Task\ValueObjects\Id;
 use App\Domain\Task\ValueObjects\Title;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Throwable;
 
 readonly class EditController
 {
@@ -22,9 +23,16 @@ readonly class EditController
 
     public function changeStatus(string $id): RedirectResponse
     {
-        $this->changeStatusTask->execute(Id::fromInt((int)$id));
+        try {
+            $this->changeStatusTask->execute(Id::fromInt((int)$id));
+            $responseKey = 'success';
+            $responseValue = 'Der Status wurde geändert.';
+        } catch (Throwable $throwable) {
+            $responseKey = 'error';
+            $responseValue = 'Der Status konnte nicht geändert werden: ' . $throwable->getMessage();
+        }
 
-        return redirect()->route('tasks.index')->with('success', 'Der Status wurde geändert.');
+        return redirect()->route('tasks.index')->with($responseKey, $responseValue);
     }
 
 

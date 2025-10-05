@@ -34,7 +34,7 @@ class ShowAllTasksTest extends TestCase
 
     public function testShowTasks(): void
     {
-        #oder Task::create
+        #or Task::create
         $taskModel1 = Task::factory()->create([
             'title' => 'Test one',
             'description' => 'Test description',
@@ -75,5 +75,4 @@ class ShowAllTasksTest extends TestCase
         $this->assertEquals('Test one', $taskArray[0]->getTitle()->asString());
         $this->assertEquals('Test 2', $taskArray[1]->getTitle()->asString());
     }
-
 }

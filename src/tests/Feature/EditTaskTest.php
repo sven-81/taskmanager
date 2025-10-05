@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Application\Task\Command\InsertTaskCommand;
+use App\Application\Task\UseCases\ChangeStatusTask;
 use App\Application\Task\UseCases\EditTask;
 use App\Domain\Task\ValueObjects\Description;
 use App\Domain\Task\ValueObjects\Id;
@@ -14,6 +14,7 @@ use App\Infrastructure\Http\Controllers\EditController;
 use App\Infrastructure\Persistence\Models\Task;
 use App\Infrastructure\Persistence\TaskRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Tests\TestCase;
 
@@ -21,13 +22,13 @@ use Tests\TestCase;
 #[CoversClass(EditController::class)]
 class EditTaskTest extends TestCase
 {
-    private EditTask $useCase;
-
-    private $model;
+    private object $model;
 
     private Title $title;
 
     private Id $id;
+
+    private EditController $controller;
 
     use RefreshDatabase;
 
@@ -36,7 +37,7 @@ class EditTaskTest extends TestCase
     {
         parent::setUp();
         $repository = new TaskRepository();
-        $this->useCase = new EditTask($repository);
+        $this->controller = new EditController(new EditTask($repository), new ChangeStatusTask($repository));
 
         $this->model = Task::create([
             'title' => 'Test one',
@@ -50,12 +51,29 @@ class EditTaskTest extends TestCase
     }
 
 
-    public function testCanEditTask(): void
+    public function testCanRouteEdit(): void
+    {
+        $response = $this->put(uri: '/tasks/' . $this->model->id);
+
+        $response->assertStatus(status: 302);
+    }
+
+
+    public function testCanEditTaskWithDescription(): void
     {
         $description = Description::fromString('Test else');
+        $data = [
+            'title' => $this->title->asString(),
+            'description' => 'Test else',
+            'status' => TaskStatus::Open->value,
+        ];
+        $request = Request::create(
+            uri: '/dummy-uri',
+            method: 'POST',
+            parameters: $data
+        );
 
-        $command = InsertTaskCommand::from($this->title, $description);
-        $this->useCase->execute($this->id, $command);
+        $this->controller->edit((string)$this->model->id, $request);
 
         $this->assertDatabaseHas('tasks', [
                 'id' => $this->model->id,
@@ -69,8 +87,18 @@ class EditTaskTest extends TestCase
 
     public function testDescriptionCanBeRemoved(): void
     {
-        $command = InsertTaskCommand::from($this->title);
-        $this->useCase->execute($this->id, $command);
+        $data = [
+            'title' => $this->title->asString(),
+            'description' => null,
+            'status' => TaskStatus::Open->value,
+        ];
+        $request = Request::create(
+            uri: '/dummy-uri',
+            method: 'POST',
+            parameters: $data
+        );
+
+        $this->controller->edit((string)$this->model->id, $request);
 
         $this->assertDatabaseHas('tasks', [
                 'id' => $this->model->id,
@@ -84,10 +112,18 @@ class EditTaskTest extends TestCase
 
     public function testWillNotEditIfTaskIsNotFound(): void
     {
-        $description = Description::fromString('Test else');
+        $data = [
+            'title' => $this->title->asString(),
+            'description' => 'Test else',
+            'status' => TaskStatus::Open->value,
+        ];
+        $request = Request::create(
+            uri: '/dummy-uri',
+            method: 'POST',
+            parameters: $data
+        );
 
-        $command = InsertTaskCommand::from($this->title, $description);
-        $this->useCase->execute(Id::fromInt(9999999999), $command);
+        $this->controller->edit('9999999999', $request);
 
         $this->assertDatabaseHas('tasks', [
                 'id' => $this->model->id,

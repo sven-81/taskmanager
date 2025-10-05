@@ -6,6 +6,8 @@ namespace App\Application\Task\UseCases;
 
 use App\Domain\Task\Repositories\TaskRepositoryPort;
 use App\Domain\Task\ValueObjects\Id;
+use RuntimeException;
+use Throwable;
 
 readonly class ChangeStatusTask
 {
@@ -20,8 +22,15 @@ readonly class ChangeStatusTask
 
     public function execute(Id $id): void
     {
-        $task = $this->repository->findById($id);
-        $task->moveForward();
-        $this->repository->changeStatus($id, $task->getStatus());
+        try {
+            $task = $this->repository->findById($id);
+            $task->moveForward();
+            $this->repository->changeStatus($id, $task->getStatus());
+        } catch (Throwable $throwable) {
+            throw new RuntimeException(
+                'Failed to change status, no task found with id: ' . $id->asInt()
+                . ': ' . $throwable->getMessage(), 404
+            );
+        }
     }
 }
