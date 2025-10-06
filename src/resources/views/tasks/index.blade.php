@@ -1,44 +1,49 @@
 @extends('layouts.app')
 @section('content')
-    <h1>Taskmanager</h1>
+    <h1>📝 Taskmanager</h1>
 
     {{-- Erfolg / Fehler --}}
     @if(session('success'))
-        <div class="alert success">{{ session('success') }}</div>
+        <article class="border border-success" style="--border-color: var(--primary);">
+            {{ session('success') }}
+        </article>
     @endif
 
     @if($errors->any())
-        <div class="alert error">
+        <article class="border border-danger" style="--border-color: var(--del);">
             <ul>
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
-        </div>
+        </article>
     @endif
 
     {{-- Neue Aufgabe --}}
-    <details class="create-task-toggle">
-        <summary class="toggle-header">
-            <h2>Neue Aufgabe <span class="arrow">&#9654;</span></h2>
-        </summary>
+    <details>
+        <summary><strong>Neue Aufgabe</strong></summary>
+        <form method="POST" action="{{ route('tasks.create') }}">
+            @csrf
+            <label>
+                Titel:
+                <input type="text" name="title" placeholder="Titel der Aufgabe" required>
+            </label>
 
-        <div class="create-task">
-            <form class="new-task-form" method="POST" action="{{ route('tasks.create') }}">
-                @csrf
-                <input type="text" name="title" placeholder="Neuer Task..." required>
-                <input type="text" name="description" placeholder="Beschreibung der neuen Aufgabe...">
-                <button class="submit-btn" type="submit">Hinzufügen</button>
-            </form>
-        </div>
+            <label>
+                Beschreibung:
+                <input type="text" name="description" placeholder="Beschreibung (optional)">
+            </label>
+
+            <button type="submit">Hinzufügen</button>
+        </form>
     </details>
 
     {{-- Aufgabenliste --}}
-    <div class="task-list">
+    <section style="margin-top: 2rem;">
         @foreach($tasks as $task)
             <x-task-item :task="$task"/>
         @endforeach
 
         {{ $tasks->links() }}
-    </div>
+    </section>
 @endsection

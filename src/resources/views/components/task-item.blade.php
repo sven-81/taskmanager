@@ -8,24 +8,33 @@
     $label = $task->getStatusLabel();
 @endphp
 
-<div class="task">
-    {{-- Titel | Beschreibung bearbeiten --}}
+<article>
+    {{-- Edit-Formular --}}
     <form method="POST" action="{{ route('tasks.edit', $id) }}">
         @csrf
         @method('PUT')
 
-        <input type="text" name="title" value="{{ $title }}">
-        <input type="text" name="description" value="{{ $description }}">
+        <label>
+            Titel:
+            <input type="text" name="title" value="{{ $title }}">
+        </label>
+
+        <label>
+            Beschreibung:
+            <input type="text" name="description" value="{{ $description }}">
+        </label>
+
         <button type="submit">Speichern</button>
     </form>
 
-    <div class="actions">
-        {{-- Status ändern --}}
+    {{-- Aktionen: Status ändern & Löschen --}}
+    <div class="edit-buttons">
+        {{-- Status --}}
         <form method="POST" action="{{ route('tasks.status', $id) }}">
             @csrf
             @method('PATCH')
-            {{$label}}
-            <button title="Status ändern" aria-label="Status ändern">
+            <button title="Status ändern">
+                {{ $label }}
                 @if($status === 'open')
                     ➡️
                 @elseif($status === 'in progress')
@@ -40,7 +49,7 @@
         <form method="POST" action="{{ route('tasks.delete', $id) }}">
             @csrf
             @method('DELETE')
-            <button title="Löschen" aria-label="Aufgabe löschen">🗑️</button>
+            <button class="secondary" title="Löschen">🗑️</button>
         </form>
     </div>
-</div>
+</article>
