@@ -4,13 +4,13 @@
 
     {{-- Erfolg / Fehler --}}
     @if(session('success'))
-        <article class="border border-success" style="--border-color: var(--primary);">
+        <article class="success">
             {{ session('success') }}
         </article>
     @endif
 
     @if($errors->any())
-        <article class="border border-danger" style="--border-color: var(--del);">
+        <article class="alert">
             <ul>
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -44,6 +44,6 @@
             <x-task-item :task="$task"/>
         @endforeach
 
-        {{ $tasks->links() }}
+        {{ $tasks->links('vendor.pagination.custom') }}
     </section>
 @endsection

@@ -1,31 +1,81 @@
-# Sven Duge
+#### Sven Duge
 
-#### Private Taskmanager Example
+# 📝 Private TaskManager
 
-## Run App:
+A simple Laravel-based task manager to demonstrate the **Hexagonal Architecture** (also known as Ports & Adapters).
 
-To run the app you need to:
+Users can:
 
-todo
+- ✅ Add tasks
+- ✏️ Rename tasks
+- ❌ Delete tasks
+- 🔄 Change task status:
+    - Open ➡️
+    - In Progress 🔄
+    - Done ✅
+
+This project is intentionally small and focused on clean architecture principles.
 
 ---
 
-## Run Container:
+### ⚙️ Run the App:
 
-run ```make init```
+To run the app:
 
-see ```make list``` for your options
+1. Run `make list` to see all available commands.
+2. Start the container with:
 
+```
+make up
+```
 
+---
 
-==========
-#todo
-4. Warum Redirect und keine direkte Response?
+### 🛠️ Initial Setup:
 
-Post/Redirect/Get (PRG) Pattern verhindert doppelte Formulareinreichungen, wenn der Nutzer die Seite refreshed.
+To initialize the Laravel project with Sail, run:
 
-User sieht nach erfolgreichem Erstellen die aktualisierte Liste.
+```
+make init
+``` 
 
-Flash Messages können Status (Erfolg/Fehler) anzeigen.
+This will:
 
-Bessere UX, einfachere Fehlersuche.
+Create the Laravel project
+
+Start the containers
+
+Install dependencies
+
+---
+
+### 🧱 Project Architecture:
+
+This project follows the Hexagonal Architecture pattern, separating:
+
+- **Domain** – pure business logic (Entities, Value Objects, Interfaces)
+- **Application** – use cases (CreateTask, UpdateTask, etc.)
+- **Infrastructure** – frameworks like Laravel, databases, HTTP, etc.
+
+🔁 Why Redirect Instead of Direct Response?
+
+This project uses the Post/Redirect/Get (PRG) pattern for all form submissions.
+
+Benefits:
+
+- ✅ Prevents duplicate submissions when users refresh the page after submitting a form
+- 🔄 Always shows the updated task list after an action
+- 💬 Flash messages can be shown after redirect (e.g. success/error)
+- 🧩 Cleaner UX and easier debugging
+
+Example:
+
+``` 
+return redirect()->route('tasks.index')->with('success', 'Task created!');
+``` 
+
+----
+
+### 📄 License
+
+This project is open-sourced under the MIT License.
